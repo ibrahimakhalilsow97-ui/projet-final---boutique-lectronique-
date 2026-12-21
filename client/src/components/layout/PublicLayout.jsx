@@ -1,8 +1,7 @@
 ﻿import { Link, NavLink, Outlet } from "react-router-dom";
 import { useCart } from "../../context/CartContext.jsx";
 
-const navLinkClass = ({ isActive }) => 
-av-link .trim();
+const navLinkClass = ({ isActive }) => `nav-link${isActive ? " active" : ""}`;
 
 export default function PublicLayout() {
   const { totalItems } = useCart();
