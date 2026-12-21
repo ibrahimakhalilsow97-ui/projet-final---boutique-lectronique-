@@ -8,8 +8,8 @@ import Product from "../models/Product.js";
 // Importer le modèle Category
 import Category from "../models/Category.js";
 
-// Importer le middleware de vérification d'accès
-import checkAccess from "../middlewares/checkAccess.js";
+// Importer les middlewares d'authentification
+import { requireAdmin, requireAuth } from "../middlewares/auth.js";
 
 // Créer un routeur Express
 const router = express.Router();
@@ -139,7 +139,7 @@ router.get("/:id", async (req, res) => {
 
 
 // PATCH : modifier les informations d'un produit (référence immuable)
-router.patch("/:id", async (req, res) => {
+router.patch("/:id", requireAuth, requireAdmin, async (req, res) => {
     try {
         if (!mongoose.isValidObjectId(req.params.id)) {
             return res.status(400).json({
@@ -202,7 +202,7 @@ router.patch("/:id", async (req, res) => {
 
 
 // PATCH : ajuster le stock d'un produit de manière atomique (delta positif ou négatif)
-router.patch("/:id/stock", async (req, res) => {
+router.patch("/:id/stock", requireAuth, requireAdmin, async (req, res) => {
     try {
         if (!mongoose.isValidObjectId(req.params.id)) {
             return res.status(400).json({
@@ -278,7 +278,7 @@ router.patch("/:id/stock", async (req, res) => {
 
 
 // DELETE : désactiver un produit (soft-delete)
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", requireAuth, requireAdmin, async (req, res) => {
     try {
         if (!mongoose.isValidObjectId(req.params.id)) {
             return res.status(400).json({
@@ -320,7 +320,7 @@ router.delete("/:id", async (req, res) => {
 
 
 // POST : enregistrer un nouveau produit
-router.post("/", checkAccess, async (req, res) => {
+router.post("/", requireAuth, requireAdmin, async (req, res) => {
     try {
         // Récupérer les données envoyées
         const {

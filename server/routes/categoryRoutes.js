@@ -2,11 +2,12 @@
 import express from "express";
 import mongoose from "mongoose";
 import Category from "../models/Category.js";
+import { requireAdmin, requireAuth } from "../middlewares/auth.js";
 
 const router = express.Router();
 
 // POST : créer une catégorie
-router.post("/", async (req, res) => {
+router.post("/", requireAuth, requireAdmin, async (req, res) => {
     try {
         const { name, prefix } = req.body;
 
@@ -92,7 +93,7 @@ router.get("/:id", async (req, res) => {
 });
 
 // PATCH : modifier une catégorie
-router.patch("/:id", async (req, res) => {
+router.patch("/:id", requireAuth, requireAdmin, async (req, res) => {
     try {
         const { name, prefix, isActive } = req.body;
 
@@ -156,7 +157,7 @@ router.patch("/:id", async (req, res) => {
 });
 
 // DELETE : désactiver une catégorie (soft-delete)
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", requireAuth, requireAdmin, async (req, res) => {
     try {
         if (!mongoose.isValidObjectId(req.params.id)) {
             return res.status(400).json({

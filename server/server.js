@@ -1,8 +1,8 @@
-
- // Charger les variables du fichier .env
+﻿ // Charger les variables du fichier .env
 import "dotenv/config";
 
 import express from "express";
+import helmet from "helmet";
 
 // Importer la fonction de connexion MongoDB
 import connectDB from "./config/db.js";
@@ -12,12 +12,19 @@ import productRoutes from "./routes/productRoutes.js";
 
 // Importer les routes des catégories
 import categoryRoutes from "./routes/categoryRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
+import orderRoutes from "./routes/orderRoutes.js";
+import promotionRoutes from "./routes/promotionRoutes.js";
+import adminUserRoutes from "./routes/adminUserRoutes.js";
+import statsRoutes from "./routes/statsRoutes.js";
 
 // Créer l'application Express
 const app = express();
 
 // Définir le port du serveur
 const PORT = process.env.PORT || 5000;
+
+app.use(helmet());
 
 // Middleware CORS simple (sans dépendance externe)
 app.use((req, res, next) => {
@@ -55,6 +62,11 @@ app.use("/api/products", productRoutes);
 
 // Connecter les routes des catégories à l'API
 app.use("/api/categories", categoryRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/orders", orderRoutes);
+app.use("/api/promotions", promotionRoutes);
+app.use("/api/admin-users", adminUserRoutes);
+app.use("/api/stats", statsRoutes);
 
 // Gérer les routes inconnues
 app.use((req, res) => {
@@ -90,7 +102,7 @@ const startServer = async () => {
 
         // Démarrer ensuite le serveur Express
         app.listen(PORT, () => {
-            console.log(`Serveur Electronik 3.0 lancé sur le port ${PORT}`);
+            console.log("Serveur Electronik 3.0 lancé sur le port " + PORT);
         });
 
     } catch (error) {
@@ -101,3 +113,5 @@ const startServer = async () => {
 
 // Lancer le démarrage du serveur
 startServer();
+
+
